@@ -1,0 +1,14 @@
+{
+  "name": "supervets-care",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["core", "server", "web"],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "dev:server": "npm run dev -w server",
+    "build": "npm run build -w web",
+    "build:demo": "npm run build:demo -w web",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w server"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-demo/
+_site/
+data/
+*.db
+*.db-*
+.env
+.env.*
+private-data/
+*.import.json
+clinic-import.json

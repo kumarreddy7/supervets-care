@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand-50: #eef8f6;
+  --color-brand-100: #d5eeea;
+  --color-brand-200: #abddd4;
+  --color-brand-300: #77c4b8;
+  --color-brand-400: #47a598;
+  --color-brand-500: #2a897d;
+  --color-brand-600: #1c6f66;
+  --color-brand-700: #0b5f58;
+  --color-brand-800: #0d4a45;
+  --color-brand-900: #0e3d39;
+  --color-coral-50: #fff3ef;
+  --color-coral-100: #ffe1d7;
+  --color-coral-500: #f06b4a;
+  --color-coral-600: #db5232;
+  --color-ink: #16201f;
+  --color-muted: #5f6b69;
+  --color-line: #e5e9e7;
+  --color-canvas: #f6f7f5;
+  --color-wa: #1fa855;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 23, 0.04), 0 4px 16px rgba(16, 24, 23, 0.04);
+  --shadow-pop: 0 12px 40px rgba(16, 24, 23, 0.16);
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-canvas text-ink antialiased;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 8px; }
+::selection { background: var(--color-brand-100); }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #cfd6d3 transparent; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop-in { from { transform: scale(.97); opacity: 0 } to { transform: none; opacity: 1 } }
+.anim-sheet { animation: sheet-up .22s cubic-bezier(.2,.8,.2,1) both; }
+.anim-fade { animation: fade-in .18s ease both; }
+.anim-pop { animation: pop-in .18s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .anim-sheet, .anim-fade, .anim-pop { animation: none; } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
+@keyframes shake { 0%, 100% { transform: none } 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
