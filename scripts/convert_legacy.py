@@ -57,6 +57,7 @@ for r in P[1:]:
     pets.append({'id': f"p{g('Patient ID')}", 'clientId': c['id'], 'name': title(g('Patient')), 'species': SPECIES.get(g('Species'), 'Other'),
                  'breed': g('Breed') or None, 'sex': sex, 'dob': date(g('Birth Date')), 'neutered': False,
                  'status': 'deceased' if g('Status') == 'Deceased' else 'active', 'allergies': g('Patient Alert') or None,
+                 'lastVaccination': date(g('Last Vaccination Date')), 'lastVisit': date(g("Patients's Last Activation Date")),
                  'createdAt': (date(g("Patient's First Activation Date")) or now[:10]) + 'T00:00:00.000Z'})
 
 # ---------------- vendors
@@ -76,8 +77,10 @@ CAT = {'Drug': 'Medicines', 'Food': 'Food', 'Lab': 'Lab tests', 'Vaccine': 'Vacc
 S = json.load(open(f'{raw}/stock.json'))
 products, batches, seen = [], [], {}
 for r in S[1:]:
-    m = re.match(r'(.*?) - (.*?) - (.*?) \((Active|Inactive)\)$', r[0])
-    name, unit, cat, status = (m.group(1), m.group(2).replace('per ', ''), m.group(3), m.group(4)) if m else (r[0], 'pc', 'Other', 'Active')
+    m = re.match(r'(.*) \((Active|Inactive)\)$', r[0]); body, status = (m.group(1), m.group(2)) if m else (r[0], 'Active')
+    parts = body.rsplit(' - ', 2)
+    name, unit, cat = (parts[0], parts[1].replace('per ', ''), parts[2]) if len(parts) == 3 else (body, 'pc', 'Other')
+    cat = re.sub(r'\bconcum\b', 'Consum', cat, flags=re.I); cat = ' '.join(w if w.isupper() and len(w) <= 3 else w.capitalize() for w in cat.split())
     if status != 'Active': continue
     qty = float(r[6] or 0); cost = float(r[5] or 0); price = float(r[7] or 0)
     k = name.strip().lower()

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, BarChart3, CalendarDays, Home, LogOut, Menu, MessageCircle, Package, Receipt, Search, Settings, Truck, Users, BellRing, RotateCcw, Grid2x2, X, ChevronRight } from 'lucide-react';
-import { api, DEMO, logout, mutate, resetDemo, setDemoRole, useApi, type Me } from '../lib/api';
+import { api, CLINIC, DEMO, lockClinic, logout, mutate, resetDemo, setDemoRole, useApi, type Me } from '../lib/api';
 import { cx, relative } from '../lib/format';
 import { Avatar, PetIcon } from '../ui/kit';
 import type { Role } from '@svc/core';
@@ -87,7 +87,8 @@ function UserBox({ me }: { me: Me }) {
 }
 function UserMenu({ me }: { me: Me }) {
   return <div className="space-y-1">
-    {DEMO && <>
+    {CLINIC && <button onClick={lockClinic} className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas"><LogOut className="size-4" />Lock</button>}
+    {DEMO && !CLINIC && <>
       <p className="px-2.5 pt-1.5 pb-1 text-[11px] font-bold uppercase tracking-wide text-muted">View as</p>
       {(['manager', 'doctor', 'frontdesk'] as Role[]).map(r => <button key={r} onClick={() => setDemoRole(r)} className={cx('w-full text-left rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas', me.role === r && 'text-brand-700 bg-brand-50')}>{r === 'frontdesk' ? 'Front desk' : r === 'manager' ? 'Practice manager' : 'Doctor'}</button>)}
       <button onClick={() => { if (confirm('Reset all demo data to the starting point?')) resetDemo(); }} className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-canvas text-muted"><RotateCcw className="size-4" />Reset demo data</button>

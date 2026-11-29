@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { buildSeed, call, MemoryStore, processOutbox, scanAutomations, messages as msgSvc, DENY, type Args, type MethodName, type Result, type Snapshot, type Role, type Message } from '@svc/core';
+import { unseal, seal } from './vault';
+import { buildSeed, call, MemoryStore, snapshotFromLegacy, type LegacyExport, processOutbox, scanAutomations, messages as msgSvc, DENY, type Args, type MethodName, type Result, type Snapshot, type Role, type Message } from '@svc/core';
 
 declare const __DEMO__: boolean;
 export const DEMO = __DEMO__;
+declare const __CLINIC__: boolean;
+/** Clinic build: real records, sealed with a passphrase, opened in the browser. */
+export const CLINIC = __CLINIC__;
 
 export interface Me { id: string; name: string; role: Role }
 
@@ -16,6 +20,7 @@ const KEY = 'supervets-care-demo-v3';
 let demo: MemoryStore | null = null;
 function demoStore() {
   if (demo) return demo;
+  if (CLINIC) throw new ApiError('Locked', 401);
   let snap: Snapshot | null = null;
   try { const raw = localStorage.getItem(KEY); if (raw) snap = JSON.parse(raw); } catch { /* storage unavailable */ }
   if (!snap) snap = buildSeed();
@@ -27,8 +32,27 @@ export function resetDemo() { try { localStorage.removeItem(KEY); } catch { /* i
 
 let demoRole: Role = 'doctor';
 export const demoUser = (): Me => {
+  if (CLINIC) { const s = demoStore().list('staff')[0]; return { id: s.id, name: s.name, role: 'manager' }; }
   const s = demoStore().list('staff').find(x => x.role === demoRole)!; return { id: s.id, name: s.name, role: s.role };
 };
+
+/* ---------------- clinic build: unlock the sealed records ---------------- */
+const CLINIC_KEY = 'supervets-clinic-v1';
+export async function unlockClinic(pass: string): Promise<Me> {
+  let saved: any = null; try { const raw = localStorage.getItem(CLINIC_KEY); if (raw) saved = JSON.parse(raw); } catch { /* storage unavailable */ }
+  let snap: Snapshot, key: CryptoKey, box: any;
+  if (saved) { box = saved; ({ value: snap, key } = await unseal<Snapshot>(saved, pass)); }
+  else {
+    const r = await fetch('./clinic.enc', { cache: 'no-store' }); if (!r.ok) throw new Error('Clinic records are not available');
+    box = await r.json(); const o = await unseal<LegacyExport>(box, pass); key = o.key; snap = snapshotFromLegacy(o.value);
+  }
+  let t: any;
+  const save = async (s: Snapshot) => { try { localStorage.setItem(CLINIC_KEY, JSON.stringify(await seal(s, key, box.salt, box.iter))); } catch { /* full or blocked */ } };
+  demo = new MemoryStore(snap, s => { clearTimeout(t); t = setTimeout(() => save(s), 800); });
+  if (!saved) await save(snap);
+  invalidate(); return demoUser();
+}
+export function lockClinic() { demo = null; location.reload(); }
 export function setDemoRole(r: Role) { demoRole = r; invalidate(); dispatchEvent(new Event('svc:role')); }
 
 /** Demo WhatsApp: everything "sends", numbers ending 000 fail, receipts arrive a few seconds later. */
@@ -43,7 +67,7 @@ async function demoTick() {
   }
   if (r.sent || r.failed) invalidate();
 }
-if (DEMO) { setTimeout(demoTick, 1500); setInterval(demoTick, 5000); }
+if (DEMO && !CLINIC) { setTimeout(demoTick, 1500); setInterval(demoTick, 5000); }
 
 /* ---------------- public API ---------------- */
 export class ApiError extends Error { status: number; constructor(m: string, s: number) { super(m); this.status = s; } }
@@ -83,6 +107,7 @@ export function useApi<M extends MethodName>(method: M, args?: Args<M>, opts: { 
 
 /* ---------------- session (hosted mode) ---------------- */
 export async function fetchMe(): Promise<Me | null> {
+  if (CLINIC && !demo) return null;
   if (DEMO) return demoUser();
   const r = await fetch('/api/me', { credentials: 'same-origin' }); return r.ok ? r.json() : null;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
-import { DEMO, fetchMe, type Me } from './lib/api';
+import { CLINIC, DEMO, fetchMe, type Me } from './lib/api';
 import { Shell } from './layout/Shell';
 import { ToastProvider } from './ui/kit';
 import Dashboard from './pages/Dashboard';
@@ -15,7 +15,7 @@ import WhatsApp, { Chat, Chats, Log, Templates } from './pages/WhatsApp';
 import Reminders from './pages/Reminders';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
-import Login from './pages/Login';
+import Login, { Unlock } from './pages/Login';
 
 const Router = ({ children }: { children: ReactNode }) => DEMO ? <HashRouter>{children}</HashRouter> : <BrowserRouter>{children}</BrowserRouter>;
 
@@ -23,10 +23,10 @@ export default function App() {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
   useEffect(() => { fetchMe().then(setMe).catch(() => setMe(null)); }, []);
   useEffect(() => { const out = () => setMe(null); addEventListener('svc:signed-out', out); return () => removeEventListener('svc:signed-out', out); }, []);
-  useEffect(() => { if (DEMO) { const f = () => fetchMe().then(setMe); addEventListener('svc:role', f); return () => removeEventListener('svc:role', f); } }, []);
+  useEffect(() => { if (DEMO && !CLINIC) { const f = () => fetchMe().then(setMe); addEventListener('svc:role', f); return () => removeEventListener('svc:role', f); } }, []);
   if (me === undefined) return <div className="min-h-dvh grid place-items-center"><Loader2 className="size-7 animate-spin text-brand-600" /></div>;
   return <ToastProvider>
-    {!me ? <Login onIn={setMe} /> : <Router><Shell me={me}><Routes>
+    {!me ? (CLINIC ? <Unlock onIn={setMe} /> : <Login onIn={setMe} />) : <Router><Shell me={me}><Routes>
       <Route path="/" element={<Dashboard me={me} />} />
       <Route path="/appointments" element={<Appointments />} />
       <Route path="/clients" element={<Clients />} />

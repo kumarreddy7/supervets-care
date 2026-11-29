@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Delete, Loader2 } from 'lucide-react';
+import { Delete, Loader2, LockKeyhole } from 'lucide-react';
 import type { Me } from '../lib/api';
-import { login, staffForLogin } from '../lib/api';
+import { login, staffForLogin, unlockClinic } from '../lib/api';
 import { cx } from '../lib/format';
 import { Avatar } from '../ui/kit';
 
@@ -65,4 +65,25 @@ export default function Login({ onIn }: { onIn: (me: Me) => void }) {
 const Key = (p: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...p} className="h-16 rounded-2xl bg-white border border-line text-2xl font-bold grid place-items-center active:scale-95 active:bg-brand-50 transition hover:border-brand-200" />;
 export function Paw({ className }: { className?: string }) {
   return <svg viewBox="0 0 64 64" className={className} fill="currentColor" aria-hidden><circle cx="22" cy="20" r="6" /><circle cx="42" cy="20" r="6" /><circle cx="13" cy="34" r="5" /><circle cx="51" cy="34" r="5" /><path d="M32 30c-9 0-15 9-15 15 0 5 4 7 8 7 3 0 5-2 7-2s4 2 7 2c4 0 8-2 8-7 0-6-6-15-15-15z" /></svg>;
+}
+
+/** Clinic build: one passphrase opens the clinic's records in this browser. */
+export function Unlock({ onIn }: { onIn: (me: Me) => void }) {
+  const [pass, setPass] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
+  const go = async (e: React.FormEvent) => {
+    e.preventDefault(); if (!pass || busy) return; setBusy(true); setErr('');
+    try { onIn(await unlockClinic(pass.trim())); } catch (x: any) { setErr(x.message || 'Could not open the records'); setBusy(false); }
+  };
+  return <div className="min-h-dvh grid place-items-center bg-canvas p-5">
+    <form onSubmit={go} className="w-full max-w-sm">
+      <div className="flex items-center gap-2.5 font-extrabold text-lg mb-8 text-brand-800"><Paw className="size-9 p-1.5 rounded-xl bg-brand-700 text-white" />SuperVets Care</div>
+      <h2 className="text-2xl font-extrabold tracking-tight flex items-center gap-2"><LockKeyhole className="size-6 text-brand-700" />Clinic records</h2>
+      <p className="text-sm text-muted mt-1 mb-6">Enter the clinic passphrase to open client and pet records on this device.</p>
+      <input type="password" autoFocus autoComplete="current-password" value={pass} onChange={e => { setPass(e.target.value); setErr(''); }} placeholder="Passphrase"
+        className={cx('w-full rounded-xl border bg-white px-4 py-3 text-base outline-none focus:ring-2 focus:ring-brand-500/30', err ? 'border-coral-500 animate-[shake_.35s]' : 'border-line')} />
+      <p className="h-5 text-sm text-coral-600 mt-2">{err}</p>
+      <button disabled={busy || !pass} className="mt-2 w-full rounded-xl bg-brand-700 text-white font-bold py-3 disabled:opacity-60 flex items-center justify-center gap-2">{busy && <Loader2 className="size-4 animate-spin" />}{busy ? 'Opening' : 'Open'}</button>
+      <p className="text-xs text-muted mt-6">Changes you make are kept on this device, locked with the same passphrase.</p>
+    </form>
+  </div>;
 }
