@@ -6,7 +6,7 @@ import { mutate, useApi } from '../lib/api';
 import { cx, dateTime, initials, phone, relative, time } from '../lib/format';
 import { Avatar, Badge, Button, Card, CardHeader, Empty, Field, Input, Loading, MSG, PageHeader, Segmented, Select, Sheet, StatusBadge, Textarea, Toggle, useAction } from '../ui/kit';
 
-const SAMPLE: Record<string, string> = { clinic: 'SuperVets Pet Clinic and Spa', clinic_phone: '+91 75065 62266', client: 'Anjali', pet: 'Bruno', date: 'Mon, 1 Dec', time: '11:30 am', doctor: 'Dr. Sravya', type: 'consultation', vaccine: 'Rabies booster', amount: '₹1,850', method: 'UPI', invoice: 'INV-1042', balance: '₹0', vendor: 'Ramesh', po: 'PO-0031', items: '6', count: '4', lines: '• Drontal Plus x 20\n• Nexgard 10-25kg x 12' };
+const SAMPLE: Record<string, string> = { clinic: 'SuperVets Pet Clinic and Spa', clinic_phone: '+91 75065 62266', client: 'Anjali', pet: 'Bruno', date: 'Mon, 1 Dec', time: '11:30 am', doctor: 'Dr D Sravya P M', type: 'consultation', vaccine: 'Rabies booster', amount: '₹1,850', method: 'UPI', invoice: 'INV-1042', balance: '₹0', vendor: 'Ramesh', po: 'PO-0031', items: '6', count: '4', lines: '• Drontal Plus x 20\n• Nexgard 10-25kg x 12' };
 const fill = (body: string) => body.replace(/\{\{(\w+)\}\}/g, (_, k) => SAMPLE[k] ?? `[${k}]`);
 
 function Tabs({ active }: { active: string }) {

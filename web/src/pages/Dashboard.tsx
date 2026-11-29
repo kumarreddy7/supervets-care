@@ -10,7 +10,7 @@ export default function Dashboard({ me }: { me: Me }) {
   const { data: d, loading } = useApi('dashboard'); const nav = useNavigate(); const [book, setBook] = useState(false);
   if (loading || !d) return <Loading rows={6} />;
   const k = d.kpis; const trend = k.revenueLastMonthToDate ? Math.round(((k.revenueMonth - k.revenueLastMonthToDate) / k.revenueLastMonthToDate) * 100) : 0;
-  const first = /^Dr\b/.test(me.name) ? me.name.split(' ').slice(-1)[0] : me.name.split(' ')[0];
+  const first = /^Dr\b/.test(me.name) ? 'Dr ' + (me.name.replace(/^Dr\.?\s*/, '').split(' ').find(w => w.replace('.', '').length > 1) || me.name) : me.name.split(' ')[0];
   const upcoming = d.appointments.filter(a => !['completed', 'no_show'].includes(a.status));
   return <div className="space-y-5 sm:space-y-6">
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">

@@ -56,7 +56,7 @@ const VENDORS: Omit<Vendor, 'id' | 'createdAt'>[] = [
 ];
 
 const STAFF: Omit<Staff, 'createdAt'>[] = [
-  { id: 'st1', name: 'Dr D. Sravya', role: 'doctor', phone: '+919800000001', color: '#0f766e', active: true },
+  { id: 'st1', name: 'Dr D Sravya P M', role: 'doctor', phone: '+919800000001', color: '#0f766e', active: true },
   { id: 'st2', name: 'Dr S. Sai Srinivas', role: 'doctor', phone: '+919800000002', color: '#7c3aed', active: true },
   { id: 'st3', name: 'Priya Nair', role: 'frontdesk', phone: '+919800000003', color: '#ea580c', active: true },
   { id: 'st4', name: 'Nisha Rao', role: 'manager', phone: '+919800000004', color: '#2563eb', active: true },

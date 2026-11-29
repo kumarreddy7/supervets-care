@@ -12,7 +12,7 @@ export const invalidate = () => { version++; subs.forEach(f => f()); };
 const useVersion = () => useSyncExternalStore(cb => { subs.add(cb); return () => subs.delete(cb); }, () => version);
 
 /* ---------------- demo transport: the real business logic, running in the browser ---------------- */
-const KEY = 'supervets-care-demo-v2';
+const KEY = 'supervets-care-demo-v3';
 let demo: MemoryStore | null = null;
 function demoStore() {
   if (demo) return demo;
@@ -25,7 +25,7 @@ function demoStore() {
 }
 export function resetDemo() { try { localStorage.removeItem(KEY); } catch { /* ignore */ } demo = null; invalidate(); }
 
-let demoRole: Role = 'manager';
+let demoRole: Role = 'doctor';
 export const demoUser = (): Me => {
   const s = demoStore().list('staff').find(x => x.role === demoRole)!; return { id: s.id, name: s.name, role: s.role };
 };
