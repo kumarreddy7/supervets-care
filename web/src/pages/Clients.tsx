@@ -84,11 +84,11 @@ export function ClientPage() {
     <div className="grid lg:grid-cols-[340px_1fr] gap-5">
       <div className="space-y-4">
         <Card>
-          <div className="flex items-center gap-3.5"><Avatar name={`${c.firstName} ${c.lastName}`} size={56} /><div className="min-w-0 flex-1"><h1 className="text-xl font-extrabold truncate">{c.firstName} {c.lastName}</h1><p className="text-sm text-muted">Client since {dateShort(c.createdAt)}</p></div>
+          <div className="flex items-center gap-3.5"><Avatar name={`${c.firstName} ${c.lastName}`} size={56} /><div className="min-w-0 flex-1"><h1 className="text-[26px] leading-tight truncate">{c.firstName} {c.lastName}</h1><p className="text-sm text-muted">Client since {dateShort(c.createdAt)}</p></div>
             <Button variant="ghost" size="icon" onClick={() => setEdit(true)} aria-label="Edit"><Pencil className="size-4" /></Button></div>
           <div className="grid grid-cols-2 gap-2 mt-4">
-            <a href={`tel:${c.phone}`} className="h-11 rounded-xl border border-line inline-flex items-center justify-center gap-2 text-sm font-semibold hover:bg-canvas"><Phone className="size-4 text-brand-700" />Call</a>
-            <Link to={`/whatsapp/chat/${c.id}`} className="h-11 rounded-xl bg-wa text-white inline-flex items-center justify-center gap-2 text-sm font-semibold"><MessageCircle className="size-4" />WhatsApp</Link>
+            <a href={`tel:${c.phone}`} className="h-11 rounded-full border border-line inline-flex items-center justify-center gap-2 text-sm font-semibold hover:bg-canvas"><Phone className="size-4 text-brand-700" />Call</a>
+            <Link to={`/whatsapp/chat/${c.id}`} className="h-11 rounded-full bg-wa text-white inline-flex items-center justify-center gap-2 text-sm font-semibold"><MessageCircle className="size-4" />WhatsApp</Link>
           </div>
           <div className="mt-4 space-y-2.5 text-sm">
             <div className="flex items-center gap-2.5"><Phone className="size-4 text-muted" />{phone(c.phone)}</div>
@@ -104,8 +104,8 @@ export function ClientPage() {
       <div>
         <Segmented className="mb-4" value={tab} onChange={setTab} options={[{ value: 'pets', label: 'Pets', count: data.pets.length }, { value: 'visits', label: 'Appointments', count: data.appointments.length }, { value: 'bills', label: 'Bills', count: data.invoices.length }, { value: 'messages', label: 'Messages', count: data.messages.length }]} />
         {tab === 'pets' && <div className="grid sm:grid-cols-2 gap-3">
-          {data.pets.map(p => <Link key={p.id} to={`/pets/${p.id}`} className="bg-white rounded-2xl border border-line/70 shadow-card p-4 flex items-center gap-3.5 hover:border-brand-200">
-            <PetIcon species={p.species} size={52} /><div className="flex-1 min-w-0"><div className="font-bold text-[17px]">{p.name}</div><div className="text-sm text-muted truncate">{p.breed || p.species} · {p.sex}{p.dob ? ` · ${ageText(p.dob)}` : ''}</div>
+          {data.pets.map(p => <Link key={p.id} to={`/pets/${p.id}`} className="bg-white rounded-2xl border border-line p-4 flex items-center gap-3.5 hover:shadow-lift transition">
+            <PetIcon species={p.species} size={52} /><div className="flex-1 min-w-0"><div className="display text-[20px] font-[560]">{p.name}</div><div className="text-sm text-muted truncate">{p.breed || p.species} · {p.sex}{p.dob ? ` · ${ageText(p.dob)}` : ''}</div>
               <div className="text-xs text-muted mt-0.5">{p.weightKg ? `${p.weightKg} kg` : ''}{p.neutered ? ' · Neutered' : ''}</div></div><ChevronRight className="size-5 text-muted" /></Link>)}
           <button onClick={() => setAddPet(true)} className="rounded-2xl border-2 border-dashed border-line p-4 flex items-center justify-center gap-2 text-sm font-semibold text-brand-700 hover:border-brand-300 min-h-[88px]"><Plus className="size-4" />Add pet</button>
         </div>}

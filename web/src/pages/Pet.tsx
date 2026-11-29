@@ -19,11 +19,11 @@ export default function PetPage({ me }: { me: Me }) {
   return <div>
     <Link to={`/clients/${client.id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-muted hover:text-ink mb-3"><ChevronLeft className="size-4" />{client.firstName} {client.lastName}</Link>
     <Card className="mb-5">
-      <div className="flex flex-col md:flex-row md:items-center gap-4">
+      <div className="flex flex-col xl:flex-row xl:items-center gap-4">
         <div className="flex items-center gap-4 flex-1 min-w-0">
           <PetIcon species={pet.species} size={64} />
           <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap"><h1 className="text-2xl font-extrabold tracking-tight">{pet.name}</h1>{pet.status !== 'active' && <Badge>{pet.status}</Badge>}
+            <div className="flex items-center gap-2 flex-wrap"><h1 className="text-[30px] sm:text-[34px] leading-tight">{pet.name}</h1>{pet.status !== 'active' && <Badge>{pet.status}</Badge>}
               <button onClick={() => setEdit(true)} className="text-muted hover:text-ink" aria-label="Edit pet"><Pencil className="size-4" /></button></div>
             <p className="text-sm text-muted">{[pet.species, pet.breed, pet.sex, pet.dob && ageText(pet.dob), pet.color].filter(Boolean).join(' · ')}</p>
             <p className="text-sm mt-0.5"><Link to={`/clients/${client.id}`} className="font-semibold hover:underline">{client.firstName} {client.lastName}</Link> <span className="text-muted">· {phone(client.phone)}</span>{client.whatsappOptIn && <MessageCircle className="inline size-3.5 text-wa ml-1.5 -mt-0.5" />}</p>

@@ -4,7 +4,7 @@ import { useApi } from '../lib/api';
 import { inr } from '../lib/format';
 import { BarChart, Button, Card, CardHeader, Donut, Loading, Meter, PageHeader, Segmented } from '../ui/kit';
 
-const PALETTE = ['#0b5f58', '#ef6f53', '#7c5cff', '#e0a100', '#2f80ed', '#1fa855', '#94a3b8', '#d9467b'];
+const PALETTE = ['#1d4f3b', '#e06a3f', '#ecb63f', '#7a4fa3', '#2f6690', '#82b598', '#a8a397', '#a63d67'];
 const monthName = (k: string) => new Intl.DateTimeFormat('en-IN', { month: 'short' }).format(new Date(k + '-15'));
 
 export default function Reports() {
@@ -18,7 +18,7 @@ export default function Reports() {
   return <div className="space-y-5">
     <PageHeader title="Reports" sub={`Last ${months} months`} actions={<><Segmented value={months} onChange={setMonths} options={[{ value: '3', label: '3 mo' }, { value: '6', label: '6 mo' }, { value: '12', label: '12 mo' }]} /><Button variant="secondary" icon={<Printer className="size-4" />} onClick={() => print()} className="hidden sm:inline-flex">Print</Button></>} />
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      {[['Revenue', inr(total, true), `${inr(visits ? total / visits : 0)} per visit`], ['Visits', visits.toLocaleString('en-IN'), `${Math.round(visits / Number(months))} a month`], ['New clients', newClients, `${Math.round(newClients / Number(months))} a month`], ['Outstanding', inr(dues, true), `${inr(r.aging['90+'] || 0, true)} older than 90 days`]].map(([k, v, s]) => <Card key={k as string} className="!p-4"><div className="text-xs font-semibold text-muted">{k}</div><div className="text-2xl font-extrabold tabular mt-1">{v}</div><div className="text-xs text-muted mt-0.5">{s}</div></Card>)}
+      {[['Revenue', inr(total, true), `${inr(visits ? total / visits : 0)} per visit`], ['Visits', visits.toLocaleString('en-IN'), `${Math.round(visits / Number(months))} a month`], ['New clients', newClients, `${Math.round(newClients / Number(months))} a month`], ['Outstanding', inr(dues, true), `${inr(r.aging['90+'] || 0, true)} older than 90 days`]].map(([k, v, s]) => <Card key={k as string} className="!p-4"><div className="text-xs font-semibold text-muted">{k}</div><div className="display-num text-[30px] leading-none mt-2.5">{v}</div><div className="text-xs text-muted mt-0.5">{s}</div></Card>)}
     </div>
     <div className="grid lg:grid-cols-[1.6fr_1fr] gap-5">
       <Card><CardHeader title="Revenue by month" icon={<BarChart3 className="size-4" />} />

@@ -79,7 +79,7 @@ export function ProductPage() {
       <div className="space-y-4">
         <Card>
           <div className="flex items-baseline justify-between"><span className="text-sm text-muted font-semibold">On hand</span><Badge tone={STATUS[p.status].tone}>{STATUS[p.status].label}</Badge></div>
-          <div className="text-4xl font-extrabold tabular mt-1">{p.stock} <span className="text-base text-muted font-semibold">{p.unit}</span></div>
+          <div className="text-4xl font-semibold tabular mt-1">{p.stock} <span className="text-base text-muted font-semibold">{p.unit}</span></div>
           <div className="mt-3"><Meter value={p.reorderLevel ? (p.stock / (p.reorderLevel * 2.5)) * 100 : 100} tone={p.status === 'ok' ? 'teal' : p.status === 'low' ? 'amber' : 'coral'} /></div>
           <div className="mt-4"><KV k="Reorder at" v={`${p.reorderLevel} ${p.unit}`} /><KV k="Reorder qty" v={`${p.reorderQty} ${p.unit}`} /><KV k="Selling price" v={inr(p.price)} /><KV k="Purchase cost" v={inr(p.cost)} /><KV k="Margin" v={p.price ? `${Math.round(((p.price - p.cost) / p.price) * 100)}%` : '—'} /><KV k="GST" v={`${p.taxRate}%`} /><KV k="Vendor" v={data.vendor ? <Link to={`/vendors/${data.vendor.id}`} className="text-brand-700">{data.vendor.name}</Link> : '—'} /></div>
         </Card>
