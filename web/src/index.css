@@ -1,57 +1,92 @@
 @import "tailwindcss";
 
+/*
+  SuperVets Care design tokens.
+  Pine green for the clinic, warm paper for the canvas, persimmon for anything that needs a look.
+  Display type is Fraunces (headings and figures), body type is Instrument Sans.
+*/
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-brand-50: #eef8f6;
-  --color-brand-100: #d5eeea;
-  --color-brand-200: #abddd4;
-  --color-brand-300: #77c4b8;
-  --color-brand-400: #47a598;
-  --color-brand-500: #2a897d;
-  --color-brand-600: #1c6f66;
-  --color-brand-700: #0b5f58;
-  --color-brand-800: #0d4a45;
-  --color-brand-900: #0e3d39;
-  --color-coral-50: #fff3ef;
-  --color-coral-100: #ffe1d7;
-  --color-coral-500: #f06b4a;
-  --color-coral-600: #db5232;
-  --color-ink: #16201f;
-  --color-muted: #5f6b69;
-  --color-line: #e5e9e7;
-  --color-canvas: #f6f7f5;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-brand-50: #eef5f0;
+  --color-brand-100: #d8e9de;
+  --color-brand-200: #b2d3be;
+  --color-brand-300: #82b598;
+  --color-brand-400: #549574;
+  --color-brand-500: #34795a;
+  --color-brand-600: #256148;
+  --color-brand-700: #1d4f3b;
+  --color-brand-800: #173f30;
+  --color-brand-900: #0f2c22;
+  --color-brand-950: #0a1f18;
+
+  --color-coral-50: #fdf2ec;
+  --color-coral-100: #fbdfd1;
+  --color-coral-500: #e06a3f;
+  --color-coral-600: #c4532c;
+
+  --color-sun-50: #fdf6e6;
+  --color-sun-100: #f9e7b8;
+  --color-sun-400: #ecb63f;
+  --color-sun-600: #a8740f;
+
+  --color-ink: #1a1d1b;
+  --color-muted: #6c6f68;
+  --color-line: #e6e1d6;
+  --color-canvas: #f5f2ec;
+  --color-paper: #fbfaf7;
   --color-wa: #1fa855;
+
   --radius-xl: 14px;
-  --radius-2xl: 18px;
-  --shadow-card: 0 1px 2px rgba(16, 24, 23, 0.04), 0 4px 16px rgba(16, 24, 23, 0.04);
-  --shadow-pop: 0 12px 40px rgba(16, 24, 23, 0.16);
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --shadow-card: 0 1px 0 rgba(26, 29, 27, 0.03), 0 1px 3px rgba(26, 29, 27, 0.04);
+  --shadow-lift: 0 2px 4px rgba(26, 29, 27, 0.04), 0 10px 28px -8px rgba(26, 29, 27, 0.12);
+  --shadow-pop: 0 18px 50px -12px rgba(15, 44, 34, 0.28), 0 2px 6px rgba(15, 44, 34, 0.06);
 }
 
 html, body, #root { height: 100%; }
 body {
   @apply bg-canvas text-ink antialiased;
-  font-feature-settings: "cv11", "ss01";
+  font-feature-settings: "ss01", "cv05";
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
-:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 8px; }
+
+/* every page title and big figure uses the display face */
+h1, .display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.015em; font-variation-settings: "SOFT" 50; }
+h1 { font-weight: 560; }
+.display-num { font-family: var(--font-display); font-weight: 560; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 10px; }
 ::selection { background: var(--color-brand-100); }
 
-.scroll-thin { scrollbar-width: thin; scrollbar-color: #cfd6d3 transparent; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #d5cfc2 transparent; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
 .tabular { font-variant-numeric: tabular-nums; }
 
+/* subtle paper grain for the dark sidebar and hero surfaces */
+.grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 3px 3px; }
+
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
-@keyframes pop-in { from { transform: scale(.97); opacity: 0 } to { transform: none; opacity: 1 } }
-.anim-sheet { animation: sheet-up .22s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pop-in { from { transform: scale(.97) translateY(4px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes rise { from { transform: translateY(6px); opacity: 0 } to { transform: none; opacity: 1 } }
+.anim-sheet { animation: sheet-up .24s cubic-bezier(.2,.8,.2,1) both; }
 .anim-fade { animation: fade-in .18s ease both; }
-.anim-pop { animation: pop-in .18s cubic-bezier(.2,.8,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .anim-sheet, .anim-fade, .anim-pop { animation: none; } }
+.anim-pop { animation: pop-in .2s cubic-bezier(.2,.8,.2,1) both; }
+.anim-rise { animation: rise .32s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .anim-sheet, .anim-fade, .anim-pop, .anim-rise { animation: none; } }
 
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; }
 }
 @keyframes shake { 0%, 100% { transform: none } 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+
+/* grid and flex children never push the page wider than the screen */
+main .grid > *, main .flex > .flex-1 { min-width: 0; }

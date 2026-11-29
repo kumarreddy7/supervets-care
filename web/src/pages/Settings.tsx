@@ -62,7 +62,7 @@ function CopyLine({ text }: { text: string }) {
 
 function Staff({ can }: { can: boolean }) {
   const { data } = useApi('staff.list'); const [edit, setEdit] = useState<any>(null);
-  return <Card><CardHeader title="Team" sub="Each person signs in with their own 4-digit PIN" icon={<Users className="size-4" />} action={can && <Button size="sm" variant="secondary" icon={<Plus className="size-4" />} onClick={() => setEdit({ name: '', role: 'doctor', phone: '', color: '#0f766e', active: true })}>Add</Button>} />
+  return <Card><CardHeader title="Team" sub="Each person signs in with their own 4-digit PIN" icon={<Users className="size-4" />} action={can && <Button size="sm" variant="secondary" icon={<Plus className="size-4" />} onClick={() => setEdit({ name: '', role: 'doctor', phone: '', color: '#1d4f3b', active: true })}>Add</Button>} />
     <ul className="divide-y divide-line/70">{(data || []).map(s => <li key={s.id} className="flex items-center gap-3 py-3">
       <Avatar name={s.name} color={s.color} size={38} />
       <div className="flex-1 min-w-0"><div className="text-sm font-semibold">{s.name}{!s.active && <span className="text-muted font-normal"> · inactive</span>}</div><div className="text-xs text-muted">{ROLE[s.role]}{s.phone ? ` · ${phone(s.phone)}` : ''}</div></div>
@@ -79,7 +79,7 @@ function StaffForm({ s, onClose }: { s: any; onClose: () => void }) {
       <Field label="Name"><Input value={f.name} onChange={e => set({ ...f, name: e.target.value })} /></Field>
       <Field label="Role"><Select value={f.role} onChange={e => set({ ...f, role: e.target.value })}>{Object.entries(ROLE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
       <Field label="Mobile" hint="Used for staff alerts such as the low stock digest"><Input value={f.phone} onChange={e => set({ ...f, phone: e.target.value })} inputMode="tel" /></Field>
-      <Field label="Calendar colour"><div className="flex gap-2">{['#0f766e', '#7c3aed', '#e11d48', '#ea580c', '#2563eb', '#0891b2', '#65a30d'].map(c => <button key={c} type="button" onClick={() => set({ ...f, color: c })} className="size-8 rounded-full ring-offset-2" style={{ background: c, boxShadow: f.color === c ? `0 0 0 2px white, 0 0 0 4px ${c}` : undefined }} aria-label={c} />)}</div></Field>
+      <Field label="Calendar colour"><div className="flex gap-2">{['#1d4f3b', '#7a4fa3', '#a63d67', '#c4532c', '#2f6690', '#a8740f', '#3f7d4f'].map(c => <button key={c} type="button" onClick={() => set({ ...f, color: c })} className="size-8 rounded-full ring-offset-2" style={{ background: c, boxShadow: f.color === c ? `0 0 0 2px white, 0 0 0 4px ${c}` : undefined }} aria-label={c} />)}</div></Field>
       <label className="flex items-center gap-3 text-sm font-semibold"><Toggle checked={f.active} onChange={v => set({ ...f, active: v })} />Active</label>
     </div>
   </Sheet>;

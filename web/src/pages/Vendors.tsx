@@ -162,7 +162,7 @@ export function NewPO() {
       </li>)}</ul> : <p className="text-sm text-muted text-center py-6 border border-dashed border-line rounded-xl">{vendorId ? 'Search above to add items.' : 'Choose a vendor. Low stock items from that vendor are added for you.'}</p>}
       <Field label="Note to vendor"><Textarea value={notes} onChange={e => setNotes(e.target.value)} className="min-h-[64px]" /></Field>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-line">
-        <div className="text-lg font-extrabold tabular">Total {inr(total)}</div>
+        <div className="text-lg font-semibold tabular">Total {inr(total)}</div>
         <div className="flex gap-2"><Button variant="secondary" loading={busy} onClick={() => save(false)}>Save draft</Button><Button variant="wa" loading={busy} icon={<Send className="size-4" />} onClick={() => save(true)}>Send on WhatsApp</Button></div>
       </div>
     </Card>
@@ -190,7 +190,7 @@ export function POPage() {
       <div className="overflow-x-auto"><table className="w-full text-sm min-w-[520px]">
         <thead><tr className="text-xs text-muted text-left border-b border-line"><th className="font-semibold px-5 py-3">Item</th><th className="font-semibold text-right px-3">Ordered</th><th className="font-semibold text-right px-3">Received</th><th className="font-semibold text-right px-3">Unit cost</th><th className="font-semibold text-right px-5">Amount</th></tr></thead>
         <tbody>{lines.map(l => <tr key={l.productId} className="border-b border-line/60"><td className="px-5 py-3"><Link to={`/inventory/${l.productId}`} className="font-semibold hover:underline">{l.name}</Link></td><td className="text-right px-3 tabular">{l.qty} {l.unit}</td><td className={cx('text-right px-3 tabular font-semibold', l.receivedQty >= l.qty ? 'text-emerald-700' : l.receivedQty ? 'text-amber-700' : 'text-muted')}>{l.receivedQty}</td><td className="text-right px-3 tabular">{inr(l.unitCost)}</td><td className="text-right px-5 tabular font-semibold">{inr(l.qty * l.unitCost)}</td></tr>)}</tbody>
-        <tfoot><tr><td colSpan={4} className="text-right px-3 py-3 font-semibold">Total</td><td className="text-right px-5 font-extrabold tabular">{inr(po.total)}</td></tr>{po.paid > 0 && <tr><td colSpan={4} className="text-right px-3 pb-3 text-muted">Paid</td><td className="text-right px-5 pb-3 tabular text-muted">{inr(po.paid)}</td></tr>}</tfoot>
+        <tfoot><tr><td colSpan={4} className="text-right px-3 py-3 font-semibold">Total</td><td className="text-right px-5 font-semibold tabular">{inr(po.total)}</td></tr>{po.paid > 0 && <tr><td colSpan={4} className="text-right px-3 pb-3 text-muted">Paid</td><td className="text-right px-5 pb-3 tabular text-muted">{inr(po.paid)}</td></tr>}</tfoot>
       </table></div>
       {po.notes && <p className="text-sm text-muted px-5 pb-5">Note: {po.notes}</p>}
     </Card>
