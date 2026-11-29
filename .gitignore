@@ -12,3 +12,4 @@ private-data/
 clinic-import.json
 dist-clinic/
 *.enc
+!clinic-data/clinic.enc

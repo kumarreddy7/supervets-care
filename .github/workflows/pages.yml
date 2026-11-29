@@ -22,10 +22,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build:demo
+      - run: npm run build:clinic
       - name: Push to gh-pages
         run: |
-          mkdir site && cp web/dist-demo/* site/
+          mkdir site && cp web/dist-clinic/* site/ && cp clinic-data/clinic.enc site/
           sed -i 's#href="/#href="./#g; s#src="/#src="./#g' site/index.html
           cp site/index.html site/404.html && touch site/.nojekyll
           cd site
